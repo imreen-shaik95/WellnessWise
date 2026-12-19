@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Wellness Plan | WellnessWise</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f3;
+            color: #263b2d;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #28734b;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #dcefe0, #f8f8ed);
+            padding: 55px 8%;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            line-height: 1.7;
+        }
+
+        .container {
+            padding: 45px 8%;
+        }
+
+        .section-title {
+            font-size: 27px;
+            margin: 35px 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px #0000000b;
+        }
+
+        .card h3 {
+            color: #28734b;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .score {
+            background: #e3f3e6;
+            color: #28734b;
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .reason {
+            color: #607365;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 25px;
+            background: #28734b;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        footer {
+            background: #243b2c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌿 WellnessWise</div>
+    <div>Personal Wellness Dashboard</div>
+</header>
+
+<section class="hero">
+    <h1>Hello, {{ name }}! 🌱</h1>
+
+    <p>
+        Your personalized wellness recommendations are ready.
+        Explore suggestions selected based on your preferences.
+    </p>
+
+    <p><strong>Your goal:</strong> {{ fitness_goal }}</p>
+    <p><strong>Activity level:</strong> {{ activity_level }}</p>
+</section>
+
+<div class="container">
+
+    {% for category, recommendations in categories.items() %}
+
+        <h2 class="section-title">{{ category }}</h2>
+
+        <div class="cards">
+
+            {% for item in recommendations %}
+
+                <div class="card">
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>{{ item.description }}</p>
+
+                    <div class="score">
+                        {{ item.match_score }}% Match
+                    </div>
+
+                    <p class="reason">
+                        {{ item.reason }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+    <a href="/" class="btn">← Back to Home</a>
+
+</div>
+
+<footer>
+    WellnessWise © 2026 | Your Personal Wellness Guide
+    <p>General wellness suggestions, not medical advice.</p>
+</footer>
+
+</body>
+</html>
